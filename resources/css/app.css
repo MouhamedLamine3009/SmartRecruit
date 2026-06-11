@@ -1,0 +1,338 @@
+@import './animations.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+[x-cloak] {
+    display: none;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+@layer utilities {
+    .dark .bg-white {
+        background-color: #0f172a !important;
+    }
+    .dark .bg-white\/5 {
+        background-color: rgba(15, 23, 42, 0.05) !important;
+    }
+    .dark .bg-white\/10 {
+        background-color: rgba(15, 23, 42, 0.1) !important;
+    }
+    .dark .bg-white\/20 {
+        background-color: rgba(15, 23, 42, 0.2) !important;
+    }
+    .dark .bg-white\/80 {
+        background-color: rgba(15, 23, 42, 0.8) !important;
+    }
+    .dark .bg-white\/90 {
+        background-color: rgba(15, 23, 42, 0.9) !important;
+    }
+    .dark .bg-\[\#FDFDFC\] {
+        background-color: #0f172a !important;
+    }
+    .dark .bg-\[\#dbdbd7\] {
+        background-color: #334155 !important;
+    }
+    .dark .bg-\[\#fff2f2\] {
+        background-color: #1e293b !important;
+    }
+    .dark .text-\[\#1b1b18\] {
+        color: #f8fafc !important;
+    }
+    .dark .text-\[\#706f6c\] {
+        color: #cbd5e1 !important;
+    }
+    .dark .border-\[\#19140035\] {
+        border-color: rgba(148, 163, 184, 0.4) !important;
+    }
+    .dark .border-\[\#e3e3e0\] {
+        border-color: rgba(148, 163, 184, 0.5) !important;
+    }
+    .dark .border-slate-200\/60 {
+        border-color: rgba(148, 163, 184, 0.6) !important;
+    }
+    .dark .border-slate-200\/80 {
+        border-color: rgba(148, 163, 184, 0.8) !important;
+    }
+    .dark .border-gray-300 {
+        border-color: #334155 !important;
+    }
+    .dark .text-slate-900 {
+        color: #f8fafc !important;
+    }
+    .dark .text-slate-700,
+    .dark .text-gray-700 {
+        color: #cbd5e1 !important;
+    }
+    .dark .text-slate-900,
+    .dark .text-slate-800,
+    .dark .text-gray-800,
+    .dark .text-gray-700,
+    .dark .text-slate-600,
+    .dark .text-gray-600,
+    .dark .text-slate-500,
+    .dark .text-gray-500,
+    .dark .text-slate-400,
+    .dark .text-gray-400,
+    .dark .text-slate-300 {
+        color: #e2e8f0 !important;
+    }
+    .dark .text-slate-900 {
+        color: #f8fafc !important;
+    }
+    .dark .bg-slate-100 {
+        background-color: #1e293b !important;
+    }
+    .dark .bg-emerald-100 {
+        background-color: #064e3b !important;
+    }
+    .dark .bg-rose-50 {
+        background-color: #422b35 !important;
+    }
+    .dark .bg-indigo-50 {
+        background-color: #1e293b !important;
+    }
+    .dark .bg-indigo-50\/60 {
+        background-color: rgba(30, 41, 59, 0.6) !important;
+    }
+    .dark .bg-amber-50 {
+        background-color: #4b3512 !important;
+    }
+    .dark .bg-purple-50 {
+        background-color: #1f2937 !important;
+    }
+    .dark .border-slate-100 {
+        border-color: #334155 !important;
+    }
+    .dark .bg-gray-50 {
+        background-color: #0f172a !important;
+    }
+    .dark .bg-gray-100 {
+        background-color: #1e293b !important;
+    }
+    .dark .bg-gray-200 {
+        background-color: #334155 !important;
+    }
+    .dark .bg-gray-300 {
+        background-color: #475569 !important;
+    }
+    .dark .bg-gray-500 {
+        background-color: #64748b !important;
+    }
+    .dark .border-gray-200 {
+        border-color: #334155 !important;
+    }
+    .dark .border-gray-300 {
+        border-color: #475569 !important;
+    }
+    .dark .divide-gray-100 {
+        border-color: #334155 !important;
+    }
+    .dark .divide-gray-200 {
+        border-color: #475569 !important;
+    }
+    .dark .divide-gray-300 {
+        border-color: #64748b !important;
+    }
+    .dark .hover\:bg-gray-50:hover {
+        background-color: #0f172a !important;
+    }
+    .dark .hover\:bg-gray-100:hover {
+        background-color: #1f2937 !important;
+    }
+    .dark .hover\:bg-gray-200:hover {
+        background-color: #334155 !important;
+    }
+    .dark .hover\:bg-gray-300:hover {
+        background-color: #475569 !important;
+    }
+    .dark .hover\:text-gray-900:hover {
+        color: #f8fafc !important;
+    }
+    .dark .hover\:text-gray-700:hover {
+        color: #e2e8f0 !important;
+    }
+    .dark .hover\:text-gray-600:hover {
+        color: #cbd5e1 !important;
+    }
+    .dark .hover\:text-gray-500:hover {
+        color: #94a3b8 !important;
+    }
+    .dark .focus\:bg-gray-50:focus {
+        background-color: #0f172a !important;
+    }
+    .dark .focus\:bg-gray-100:focus {
+        background-color: #1f2937 !important;
+    }
+    .dark .focus\:border-gray-300:focus {
+        border-color: #475569 !important;
+    }
+    .dark .focus\:text-gray-700:focus {
+        color: #e2e8f0 !important;
+    }
+    .dark .focus\:text-gray-800:focus {
+        color: #f8fafc !important;
+    }
+    .dark .focus\:text-gray-900:focus {
+        color: #f8fafc !important;
+    }
+    .dark .from-slate-50 {
+        --tw-gradient-from: #0f172a !important;
+    }
+    .dark .to-white {
+        --tw-gradient-to: #0f172a !important;
+    }
+    .dark ::placeholder {
+        color: rgba(226, 232, 240, 0.75) !important;
+        opacity: 1 !important;
+    }
+}
+
+/* Scrollbar moderne */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+/* Selection color */
+::selection {
+    background: rgba(99, 102, 241, 0.2);
+    color: inherit;
+}
+
+/* ===========================================================
+   SMARTRECRUIT LANDING DESIGN SYSTEM (global)
+   =========================================================== */
+
+:root {
+    --accent: #6C63FF;
+    --accent2: #00D4FF;
+    --accent3: #FF6584;
+}
+
+.font-display {
+    font-family: 'Syne', sans-serif;
+}
+
+.gradient-text {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.gradient-text-animated {
+    background: linear-gradient(270deg, var(--accent), var(--accent2), var(--accent3), var(--accent));
+    background-size: 300% 300%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: shimmer 4s ease infinite;
+}
+
+@keyframes shimmer {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* ===== Glassmorphism ===== */
+.glass {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-light {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(108, 99, 255, 0.15);
+}
+
+
+/* ===== Gradient Button ===== */
+.btn-gradient {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: #ffffff !important;
+    border: 0;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+
+.btn-gradient::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--accent2), var(--accent));
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.btn-gradient:hover::before { opacity: 1; }
+.btn-gradient:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(108, 99, 255, 0.4); }
+.btn-gradient span { position: relative; z-index: 1; }
+
+/* ===== Glow effects ===== */
+.glow-violet { box-shadow: 0 0 30px rgba(108, 99, 255, 0.3); }
+.glow-violet-intense { box-shadow: 0 0 60px rgba(108, 99, 255, 0.5); }
+.glow-cyan { box-shadow: 0 0 30px rgba(0, 212, 255, 0.3); }
+
+/* ===== Grid pattern ===== */
+.grid-pattern {
+    background-image:
+        linear-gradient(rgba(108, 99, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(108, 99, 255, 0.05) 1px, transparent 1px);
+    background-size: 50px 50px;
+    animation: grid-move 10s linear infinite;
+}
+
+@keyframes grid-move {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(40px); }
+}
+
+/* ===== Badge animated border ===== */
+.badge-glow {
+    position: relative;
+}
+
+.badge-glow::after {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: 9999px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2), var(--accent3), var(--accent));
+    background-size: 200% 100%;
+    animation: border-rotate 3s linear infinite;
+    z-index: -1;
+    opacity: 0.7;
+}
+
+@keyframes border-rotate {
+    0% { background-position: 0% center; }
+    100% { background-position: 200% center; }
+}
+
+/* ===== Mobile menu subtle animation hook ===== */
+.mobile-menu {
+    transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+}
+

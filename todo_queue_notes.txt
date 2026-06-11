@@ -1,0 +1,5 @@
+Queue worker commands on Windows PowerShell often require either correct quoting or running without 'cd &&'.
+This repo dispatches AnalyseCvJob (ShouldQueue) on candidature submission.
+Main issue suspected: no queue worker running, so score remains empty/slow.
+Next steps: ensure APP env and QUEUE_CONNECTION are set; run php artisan queue:work with valid parameters for installed laravel version.
+
