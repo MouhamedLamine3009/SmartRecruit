@@ -17,6 +17,9 @@ class GenerateurMessageIa extends Component
     public bool $envoye = false;
     public string $typeMessage = '';
 
+    // Date et heure d'entretien (uniquement pour la convocation)
+    public string $dateEntretien = '';
+
     protected $listeners = ['candidatureSelectionnee'];
 
     public function candidatureSelectionnee($candidatureId)
@@ -35,10 +38,22 @@ class GenerateurMessageIa extends Component
         $this->typeMessage = $type;
         $this->generationEnCours = true;
 
+        // Reset date d'entretien si ce n'est pas une convocation
+        if ($type !== 'convocation') {
+            $this->dateEntretien = '';
+        }
+
         try {
             $groq = app(GroqService::class);
-            $this->messageGenere = $groq->genererMessage($type, $this->candidature);
-            $this->contenuEdite = $this->messageGenere->contenu;
+
+            // Pour la convocation, on passe aussi la date/heure d'entretien
+            if ($type === 'convocation' && !empty($this->dateEntretien)) {
+                $this->messageGenere = $groq->genererMessage($type, $this->candidature, $this->dateEntretien);
+            } else {
+                $this->messageGenere = $groq->genererMessage($type, $this->candidature);
+            }
+
+            $this->contenuEdite = $this->messageGenere->contenu ?? '';
         } catch (\Exception $e) {
             session()->flash('error_ia', 'Erreur lors de la génération : ' . $e->getMessage());
         }
@@ -63,6 +78,8 @@ class GenerateurMessageIa extends Component
                 'statut_envoi' => 'valide',
                 'valide_par' => auth()->id(),
             ]);
+
+
         }
 
         $this->modeEdition = false;
@@ -71,7 +88,9 @@ class GenerateurMessageIa extends Component
 
     public function envoyer()
     {
-        if (!$this->messageGenere) return;
+        if (!$this->messageGenere) {
+            return;
+        }
 
         $candidat = $this->messageGenere->candidature->candidat;
         $candidat->notify(new \App\Notifications\CandidatureNotification($this->messageGenere));

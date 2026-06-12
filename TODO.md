@@ -1,8 +1,10 @@
-# TODO
+# TODO - Convocation avec date/heure (IA)
 
-## Auth - Design register similaire au login
-- [ ] Réorganiser resources/views/auth/register.blade.php : centrage (min-h-screen flex), logo/titre hors card, card identique au login
-- [ ] Harmoniser les classes Tailwind des champs (labels/inputs/icônes) pour ressembler au login
-- [ ] Conserver et valider : togglePassword script + champs name/email/password/password_confirmation + terms
-- [ ] Vérifier visuellement via route register et corriger les éventuels décalages
+- [x] Choix retenu: sans migration (la date/heure sera incluse uniquement dans le texte généré).
+- [ ] Modifier `app/Livewire/Recruteur/GenerateurMessageIa.php` pour gérer une date/heure d’entretien (propriété + envoi au service).
+
+- [ ] Modifier `resources/views/livewire/recruteur/generateur-message-ia.blade.php` pour afficher date + heure (inputs) avant génération (uniquement pour type convocation).
+- [ ] Modifier `app/Services/GroqService.php` pour intégrer la date/heure choisie dans le prompt `convocation`.
+
+- [ ] Faire un contrôle rapide : génération, affichage du message (date incluse), pas de régression sur les autres types.
 

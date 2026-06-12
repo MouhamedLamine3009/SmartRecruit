@@ -36,21 +36,15 @@
                             </span>
                         </x-nav-link>
 
-                        <x-nav-link href="#" :active="false"
-                            class="px-3 py-2 rounded-lg text-sm font-medium transition-all text-slate-600 dark:text-slate-200 hover:text-violet-600 dark:hover:text-violet-300 hover:bg-violet-50/50 dark:hover:bg-violet-900/20">
+                        <x-nav-link href="{{ route('entreprises.index') }}" :active="optional(request()->route())->named('entreprises.*')"
+                            class="px-3 py-2 rounded-lg text-sm font-medium transition-all {{ optional(request()->route())->named('entreprises.*') ? 'bg-indigo-50 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-300' : 'text-slate-600 dark:text-slate-200 hover:text-indigo-600 dark:hover:text-indigo-300 hover:bg-indigo-50/50 dark:hover:bg-indigo-900/20' }}">
                             <span class="flex items-center gap-1.5">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5M9 11h.01M15 11h.01"/></svg>
                                 {{ __('Entreprises') }}
                             </span>
                         </x-nav-link>
 
-                        <x-nav-link href="#" :active="false"
-                            class="px-3 py-2 rounded-lg text-sm font-medium transition-all text-slate-600 dark:text-slate-200 hover:text-violet-600 dark:hover:text-violet-300 hover:bg-violet-50/50 dark:hover:bg-violet-900/20">
-                            <span class="flex items-center gap-1.5">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                                {{ __('À propos') }}
-                            </span>
-                        </x-nav-link>
+
                     @endguest
 
                     @auth
@@ -155,7 +149,8 @@
                     @endauth
                 </div>
 
-<div class="hidden sm:flex sm:items-center sm:ms-6">
+                <div class="hidden sm:flex sm:items-center sm:ms-6 ml-auto">
+
                 <!-- Dark Mode Toggle -->
                 <button id="dark-mode-toggle" type="button" x-data="{ dark: false }" @click="dark = !dark; document.documentElement.classList.toggle('dark', dark); localStorage.setItem('theme', dark ? 'dark' : 'light')"
                     class="relative inline-flex h-9 w-9 items-center justify-center rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 focus:outline-none transition-colors duration-200 mr-2"
@@ -232,7 +227,7 @@
                     </x-dropdown>
                 </div>
                 @else
-                    <div class="flex items-center gap-2">
+                    <div class="flex items-center gap-2 justify-end ml-auto w-auto">
                         <a href="{{ route('login') }}" class="px-4 py-2 text-sm font-medium text-slate-600 hover:text-slate-900 dark:text-slate-100 transition-colors">Connexion</a>
                         <a href="{{ route('register') }}" class="px-4 py-2 text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg transition-colors shadow-lg shadow-indigo-500/20">Inscription</a>
                     </div>

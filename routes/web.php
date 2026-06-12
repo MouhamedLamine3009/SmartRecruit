@@ -73,15 +73,49 @@ Route::get('/offres/{offre}', [OffreController::class, 'show'])->name('offres.sh
 Route::get('/offres', [OffreController::class, 'listePublique'])->name('offres.index');
 
 // ==========================================
+// ROUTES PUBLIQUES (Entreprise / A propos)
+// ==========================================
+Route::get('/entreprises', function () {
+    $entreprises = \App\Models\Entreprise::query()->latest()->paginate(12);
+    return view('entreprises.index', compact('entreprises'));
+})->name('entreprises.index');
+
+Route::get('/entreprises/{entreprise}/offres', function ($entreprise) {
+    $entrepriseModel = $entreprise instanceof \App\Models\Entreprise
+        ? $entreprise
+        : \App\Models\Entreprise::findOrFail($entreprise);
+
+    $offres = \App\Models\Offre::publiees()
+        ->nonExpirees()
+        ->where('user_id', $entrepriseModel->user_id)
+        ->with('recruteur.entreprise')
+        ->latest()
+        ->paginate(12);
+
+    return view('offres.index', compact('offres'));
+})->name('entreprises.offres');
+
+
+
+
+
+
+// ==========================================
 // ROUTES CANDIDATS (connectes, role candidat)
 // ==========================================
 
-Route::middleware(['auth', 'verified'])->group(function () {
+
+Route::middleware('auth')->group(function () {
 
     // Tableau de bord candidat
     Route::get('/candidat/dashboard', function () {
         return view('candidat.dashboard');
     })->name('candidat.dashboard');
+
+    // Liste des offres (vue candidat)
+    // -> permet d'aller directement sur la page Offres après clic "Parcourir les offres".
+    Route::get('/candidat/offres', [OffreController::class, 'listePublique'])
+        ->name('candidat.offres');
 
     // Postuler a une offre
     Route::get('/offres/{offre}/postuler', [CandidatureController::class, 'create'])

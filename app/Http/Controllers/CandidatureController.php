@@ -88,7 +88,7 @@ class CandidatureController extends Controller
 
             // Utilisé seulement pour diagnostiquer des uploads qui échouent côté PHP.
             // (ne cassera pas l'app si log n'est pas activé)
-            report([
+            logger()->debug('CV upload diagnostics', [
                 'cv_upload_error' => method_exists($cvFile, 'getError') ? $cvFile->getError() : null,
                 'cv_upload_size' => $cvFile->getSize(),
                 'cv_upload_mime' => $cvFile->getMimeType(),
@@ -106,7 +106,7 @@ class CandidatureController extends Controller
                         ->with('error', 'Lettre de motivation introuvable dans la requête.');
                 }
 
-                report([
+                logger()->debug('Lettre upload diagnostics', [
                     'lettre_upload_error' => method_exists($lettreFile, 'getError') ? $lettreFile->getError() : null,
                     'lettre_upload_size' => $lettreFile->getSize(),
                     'lettre_upload_mime' => $lettreFile->getMimeType(),
@@ -116,7 +116,21 @@ class CandidatureController extends Controller
                 $lettrePath = $lettreFile->store('lettres', 'private');
             }
         } catch (\Throwable $e) {
+            // Logging détaillé pour diagnostiquer (taille PHP, permission disque, etc.)
             report($e);
+            logger()->debug('PHP upload diagnostics', [
+                'php_upload_max_filesize' => ini_get('upload_max_filesize'),
+                'php_post_max_size' => ini_get('post_max_size'),
+                'php_max_execution_time' => ini_get('max_execution_time'),
+                'server_memory_limit' => ini_get('memory_limit'),
+                'cv_original_name' => optional($request->file('cv'))->getClientOriginalName(),
+                'cv_mime' => optional($request->file('cv'))->getMimeType(),
+                'cv_size' => optional($request->file('cv'))->getSize(),
+                'lettre_original_name' => optional($request->file('lettre_motivation'))->getClientOriginalName(),
+                'lettre_mime' => optional($request->file('lettre_motivation'))->getMimeType(),
+                'lettre_size' => optional($request->file('lettre_motivation'))->getSize(),
+                'storage_private_root' => storage_path('app/private'),
+            ]);
 
             return redirect()->back()
                 ->withInput()

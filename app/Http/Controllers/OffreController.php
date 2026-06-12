@@ -14,12 +14,16 @@ class OffreController extends Controller
     public function listePublique()
     {
         $offres = Offre::publiees()
+                       ->nonExpirees()
                        ->with('recruteur.entreprise')
                        ->latest()
                        ->paginate(12);
 
         return view('offres.index', compact('offres'));
     }
+
+
+
 
     /**
      * Liste des offres (pour recruteur)
@@ -74,7 +78,9 @@ class OffreController extends Controller
     public function show(Offre $offre)
     {
         // Verifier que l'offre est publiee (sauf pour les recruteurs)
-        if ($offre->statut !== 'publiee' && !Auth::user()?->isRecruteur()) {
+        if ($offre->statut !== 'publiee' && !(Auth::user() && Auth::user()->role === 'recruteur')) {
+
+
             abort(404);
         }
 
@@ -89,9 +95,10 @@ class OffreController extends Controller
     public function edit(Offre $offre)
     {
         // Verifier que c'est bien son offre
-        if ($offre->user_id !== Auth::id() && !Auth::user()->isAdmin()) {
+        if ($offre->user_id !== Auth::id() && !(Auth::user() && Auth::user()->role === 'admin')) {
             abort(403);
         }
+
 
         return view('recruteur.offres.edit', compact('offre'));
     }

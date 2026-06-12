@@ -2,12 +2,15 @@
 
 namespace App\Models;
 
+use App\Models\Candidature;
+use App\Models\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class Offre extends Model
 {
     use HasFactory;
+
 
     // Ces colonnes peuvent etre remplies en masse
     protected $fillable = [
@@ -55,6 +58,21 @@ class Offre extends Model
     {
         return $query->where('statut', 'publiee');
     }
+
+    /**
+     * Exclure les offres expirées (date_cloture < aujourd'hui)
+     */
+    public function scopeNonExpirees($query)
+    {
+        return $query->where(function ($q) {
+            $q->whereNull('date_cloture')
+              ->orWhereDate('date_cloture', '>=', now());
+        });
+    }
+
+
+
+
 
     /**
      * Obtenir les competences sous forme de tableau

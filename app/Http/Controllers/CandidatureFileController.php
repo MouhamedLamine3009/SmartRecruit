@@ -51,6 +51,8 @@ class CandidatureFileController extends Controller
         return response()->file($absolutePath, [
             'Content-Type' => $mimeType,
             'Content-Disposition' => 'inline; filename="' . ($fileName . '.' . $extension) . '"',
+            'X-Content-Type-Options' => 'nosniff',
+            'Cache-Control' => 'private, max-age=0, must-revalidate',
         ]);
     }
 
