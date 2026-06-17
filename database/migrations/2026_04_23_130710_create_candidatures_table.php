@@ -24,6 +24,7 @@ return new class extends Migration
                 'en_examen',
                 'preselectionne',
                 'convoque',
+                'accepte',
                 'refuse',
                 'archive'
             ])->default('recu');

@@ -19,7 +19,7 @@ return new class extends Migration
             $table->dropUnique(['user_id', 'offre_id']);
         });
 
-        DB::statement("ALTER TABLE `candidatures` MODIFY `statut` ENUM('recu','en_examen','preselectionne','convoque','refuse','archive','annule') NOT NULL DEFAULT 'recu'");
+DB::statement("ALTER TABLE `candidatures` MODIFY `statut` ENUM('recu','en_examen','preselectionne','convoque','accepte','refuse','archive','annule') NOT NULL DEFAULT 'recu'");
     }
 
     /**
@@ -32,6 +32,6 @@ return new class extends Migration
             $table->unique(['user_id', 'offre_id']);
         });
 
-        DB::statement("ALTER TABLE `candidatures` MODIFY `statut` ENUM('recu','en_examen','preselectionne','convoque','refuse','archive') NOT NULL DEFAULT 'recu'");
+DB::statement("ALTER TABLE `candidatures` MODIFY `statut` ENUM('recu','en_examen','preselectionne','convoque','accepte','refuse','archive') NOT NULL DEFAULT 'recu'");
     }
 };
