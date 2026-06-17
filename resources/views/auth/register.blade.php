@@ -1,5 +1,5 @@
 <x-guest-layout>
-    <div class="min-h-screen flex flex-col items-center justify-start bg-slate-50 dark:bg-slate-950 px-6 py-6">
+    <div class="min-h-screen flex flex-col items-center justify-start bg-gray-100 dark:bg-slate-950 px-6 py-10">
 
 
 

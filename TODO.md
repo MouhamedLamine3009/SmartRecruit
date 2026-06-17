@@ -1,8 +1,6 @@
-# TODO - Ajustement score IA (CvAnalysisService)
+# TODO - Login/Inscription (Design)
 
-- [x] Modifier `app/Services/CvAnalysisService.php` pour appliquer STRICTEMENT `score = experience + hard_skills + projects + soft_skills` (suppression du fallback qui conservait `scoreClamped` quand `sum === 0`).
-- [x] Recalculer `niveau` et `badge_color` à partir du `score` final pour garantir la compatibilité de l’échelle.
-- [ ] Vérifier rapidement la cohérence du JSON renvoyé (clamp maxima, type, présence des clés).
-- [x] Lancer une vérification PHP (`php -l`) : OK.
-
+- [ ] Mettre à jour `resources/views/auth/login.blade.php` au design cible.
+- [ ] Mettre à jour `resources/views/auth/register.blade.php` au design cible.
+- [ ] Vérifier dark mode + toggle mot de passe.
 
