@@ -81,7 +81,7 @@
 
                         <div>
                             <label for="pretention_salariale" class="block text-sm font-semibold text-slate-700 dark:text-slate-100 mb-2">
-                                Pretention salariale annuelle brute (optionnel)
+                                Prétention salariale annuelle brute (optionnel)
                             </label>
                             <div class="relative">
                                 <input type="number" name="pretention_salariale" id="pretention_salariale" min="0" step="1000"

@@ -180,11 +180,42 @@ class CandidatureController extends Controller
                 ->with('error', 'Cette candidature ne peut pas être annulée.');
         }
 
-        $candidature->update(['statut' => 'annule']);
+        // Nettoyage réel des données liées à la candidature annulée
+        // - fichiers (CV + lettre)
+        // - messages IA (contenu/potentiel historique)
+        // Puis on met le statut à "annule".
+        try {
+            if ($candidature->cv_path) {
+                Storage::disk('private')->delete($candidature->cv_path);
+            }
+            if ($candidature->lettre_motivation_path) {
+                Storage::disk('private')->delete($candidature->lettre_motivation_path);
+            }
+
+            // Supprime les messages IA associés à cette candidature
+            $candidature->messages()->delete();
+
+            // Met aussi les chemins de fichiers à null pour éviter toute référence
+            $candidature->update([
+                'cv_path' => null,
+                'lettre_motivation_path' => null,
+                'score' => null,
+                'donnees_cv' => null,
+                'commentaire_recruteur' => null,
+                'pretention_salariale' => null,
+                'statut' => 'annule',
+            ]);
+        } catch (\Throwable $e) {
+            report($e);
+            // Ne bloque pas l'annulation si le nettoyage échoue partiellement.
+            $candidature->update(['statut' => 'annule']);
+        }
 
         return redirect()->route('candidat.candidatures')
-                         ->with('success', 'Votre candidature a été annulée. Vous pouvez repostuler sur la même offre jusqu\'à 3 fois.');
+                         ->with('success', 'Votre candidature a été annulée. Les informations associées ont été supprimées. Vous pouvez repostuler sur la même offre jusqu\'à 3 fois.');
     }
+
+
 
     /**
      * Liste des candidatures (espace recruteur)
@@ -198,7 +229,11 @@ class CandidatureController extends Controller
         }
         if ($request->filled('statut')) {
             $query->where('statut', $request->statut);
+        } else {
+            // Par défaut, on n'affiche pas les candidatures annulées côté recruteur.
+            $query->where('statut', '!=', 'annule');
         }
+
 
         $candidatures = $query->paginate(20);
         $offres = Offre::publiees()->get();
@@ -211,6 +246,10 @@ class CandidatureController extends Controller
      */
     public function show(Candidature $candidature)
     {
+        if ($candidature->statut === 'annule') {
+            abort(404);
+        }
+
         $candidature->load(['candidat', 'offre', 'messages.validateur']);
 
         if ($candidature->score === null && in_array($candidature->statut, ['recu', 'en_examen'])) {
@@ -236,17 +275,15 @@ class CandidatureController extends Controller
 
         $messageGenere = null;
 
-        // Pour le type message IA “acceptation”, garder la même logique que pour convocation/refus.
-        // (la méthode genererMessage renvoie un objet Message si la génération est OK)
-
-
+        // Remplacement : on génère un texte “template” sans appel IA pour réduire les tokens.
         if ($nouveauStatut === 'convoque') {
-            $messageGenere = $this->groqService->genererMessage('convocation', $candidature);
+            $messageGenere = $this->groqService->genererMessageTemplate('convocation', $candidature);
         } elseif ($nouveauStatut === 'refuse') {
-            $messageGenere = $this->groqService->genererMessage('refus', $candidature);
+            $messageGenere = $this->groqService->genererMessageTemplate('refus', $candidature);
         } elseif ($nouveauStatut === 'accepte') {
-            $messageGenere = $this->groqService->genererMessage('acceptation', $candidature);
+            $messageGenere = $this->groqService->genererMessageTemplate('acceptation', $candidature);
         }
+
 
 
         if ($request->ajax() || $request->wantsJson()) {
@@ -308,7 +345,7 @@ class CandidatureController extends Controller
         }
 
         Auth::logout();
-        $user->delete();
+        User::destroy(Auth::id());
 
         return redirect()->route('accueil')
                          ->with('success', 'Votre compte et toutes vos donnees ont ete supprimes.');

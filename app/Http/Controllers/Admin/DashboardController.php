@@ -9,6 +9,7 @@ use App\Models\User;
 use App\Models\Message;
 use App\Models\ActivityLog;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
 class DashboardController extends Controller
@@ -105,14 +106,14 @@ class DashboardController extends Controller
         ]);
 
         // Empecher la suppression de son propre role admin
-        if ($user->id === auth()->id() && $request->role !== 'admin') {
+        if ($user->id === Auth::id() && $request->role !== 'admin') {
             return back()->with('error', 'Vous ne pouvez pas retirer vos privileges admin.');
         }
 
         $user->update(['role' => $request->role]);
 
         ActivityLog::create([
-            'user_id'     => auth()->id(),
+            'user_id'     => Auth::id(),
             'action'      => 'role_update',
             'description' => "Role de {$user->email} modifie en {$request->role}",
             'ip_address'  => $request->ip(),
@@ -126,12 +127,12 @@ class DashboardController extends Controller
      */
     public function destroyUser(Request $request, User $user)
     {
-        if ($user->id === auth()->id()) {
+        if ($user->id === Auth::id()) {
             return back()->with('error', 'Vous ne pouvez pas supprimer votre propre compte.');
         }
 
         ActivityLog::create([
-            'user_id'     => auth()->id(),
+            'user_id'     => Auth::id(),
             'action'      => 'user_delete',
             'description' => "Utilisateur {$user->email} supprime",
             'ip_address'  => $request->ip(),
@@ -187,7 +188,7 @@ class DashboardController extends Controller
         file_put_contents($envPath, $envContent);
 
         ActivityLog::create([
-            'user_id'     => auth()->id(),
+            'user_id'     => Auth::id(),
             'action'      => 'config_update',
             'description' => "Configuration API IA mise a jour (Modele: {$request->groq_model})",
             'ip_address'  => $request->ip(),

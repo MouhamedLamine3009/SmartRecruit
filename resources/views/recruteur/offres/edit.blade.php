@@ -41,7 +41,7 @@
                         </div>
 
                         <div>
-                            <label for="competences_requises" class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-2">Competences requises <span class="text-rose-500">*</span></label>
+                            <label for="competences_requises" class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-2">Compétences requises <span class="text-rose-500">*</span></label>
                             <input type="text" name="competences_requises" id="competences_requises" value="{{ old('competences_requises', $offre->competences_requises) }}" required
                                    class="w-full px-4 py-2.5 border border-slate-200 dark:border-slate-700 rounded-xl text-sm text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-recruteur-500 focus:border-recruteur-500 transition-shadow bg-slate-50/50 dark:bg-slate-900/70">
                             @error('competences_requises') <p class="text-rose-500 text-sm mt-2">{{ $message }}</p> @enderror
@@ -49,15 +49,15 @@
 
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
                             <div>
-                                <label for="niveau_experience" class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-2">Niveau d'experience <span class="text-rose-500">*</span></label>
+                                <label for="niveau_experience" class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-2">Niveau d'expérience <span class="text-rose-500">*</span></label>
                                 <select name="niveau_experience" id="niveau_experience" required
                                         class="w-full px-4 py-2.5 border border-slate-200 dark:border-slate-700 rounded-xl text-sm text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-recruteur-500 focus:border-recruteur-500 transition-shadow bg-slate-50/50 dark:bg-slate-900/70">
                                     <option value="">Choisir...</option>
-                                    <option value="Debutant" {{ old('niveau_experience', $offre->niveau_experience) == 'Debutant' ? 'selected' : '' }}>Debutant</option>
+                                    <option value="Debutant" {{ old('niveau_experience', $offre->niveau_experience) == 'Debutant' ? 'selected' : '' }}>Débutant</option>
                                     <option value="Junior" {{ old('niveau_experience', $offre->niveau_experience) == 'Junior' ? 'selected' : '' }}>Junior</option>
-                                    <option value="Intermediaire" {{ old('niveau_experience', $offre->niveau_experience) == 'Intermediaire' ? 'selected' : '' }}>Intermediaire</option>
+                                    <option value="Intermediaire" {{ old('niveau_experience', $offre->niveau_experience) == 'Intermediaire' ? 'selected' : '' }}>Intermédiaire</option>
                                     <option value="Senior" {{ old('niveau_experience', $offre->niveau_experience) == 'Senior' ? 'selected' : '' }}>Senior</option>
-                                    <option value="Confirme" {{ old('niveau_experience', $offre->niveau_experience) == 'Confirme' ? 'selected' : '' }}>Confirme</option>
+                                    <option value="Confirme" {{ old('niveau_experience', $offre->niveau_experience) == 'Confirme' ? 'selected' : '' }}>Confirmé</option>
                                 </select>
                                 @error('niveau_experience') <p class="text-rose-500 text-sm mt-2">{{ $message }}</p> @enderror
                             </div>
@@ -98,8 +98,8 @@
                             <select name="statut" id="statut" required
                                     class="w-full px-4 py-2.5 border border-slate-200 dark:border-slate-700 rounded-xl text-sm text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-recruteur-500 focus:border-recruteur-500 transition-shadow bg-slate-50/50 dark:bg-slate-900/70">
                                 <option value="brouillon" {{ old('statut', $offre->statut) == 'brouillon' ? 'selected' : '' }}>Brouillon</option>
-                                <option value="publiee" {{ old('statut', $offre->statut) == 'publiee' ? 'selected' : '' }}>Publiee</option>
-                                <option value="archivee" {{ old('statut', $offre->statut) == 'archivee' ? 'selected' : '' }}>Archivee</option>
+                                <option value="publiee" {{ old('statut', $offre->statut) == 'publiee' ? 'selected' : '' }}>Publiée</option>
+                                <option value="archivee" {{ old('statut', $offre->statut) == 'archivee' ? 'selected' : '' }}>Archivée</option>
                             </select>
                             @error('statut') <p class="text-rose-500 text-sm mt-2">{{ $message }}</p> @enderror
                         </div>

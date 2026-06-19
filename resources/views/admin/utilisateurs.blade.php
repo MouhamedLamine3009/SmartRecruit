@@ -3,9 +3,9 @@
         <div class="flex items-center justify-between">
             <div>
                 <h2 class="text-2xl font-bold text-slate-800 dark:text-slate-100">Gestion des Utilisateurs</h2>
-                <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">RBAC - Controle des acces par role</p>
+                <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">RBAC - Contrôle des accès par rôle</p>
             </div>
-            <span class="px-3 py-1 bg-purple-100 text-purple-700 dark:bg-purple-900/25 dark:text-purple-200 rounded-full text-xs font-semibold uppercase tracking-wider">Securite</span>
+            <span class="px-3 py-1 bg-purple-100 text-purple-700 dark:bg-purple-900/25 dark:text-purple-200 rounded-full text-xs font-semibold uppercase tracking-wider">Sécurité</span>
         </div>
     </x-slot>
 

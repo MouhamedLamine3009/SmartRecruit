@@ -85,7 +85,7 @@
             <div class="flex-1">
                 <h3 class="text-lg font-semibold text-rose-800">Supprimer mon compte</h3>
                 <p class="text-sm text-rose-600 mt-1 mb-5">
-                    Cette action est irreversible. Toutes vos donnees personnelles, candidatures et messages seront definitivement supprimes conformement au RGPD.
+                    Cette action est irréversible. Toutes vos données personnelles, candidatures et messages seront définitivement supprimés conformément au RGPD.
                 </p>
 
                 @if (!$showDeleteConfirm)
@@ -105,7 +105,7 @@
                                 @method('DELETE')
                                 <button type="submit"
                                         class="px-5 py-2.5 bg-rose-600 text-white rounded-xl text-sm font-medium hover:bg-rose-700 transition-all shadow-lg shadow-rose-500/20">
-                                    Oui, supprimer definitivement
+                                    Oui, supprimer définitivement
                                 </button>
                             </form>
                             <button wire:click="$set('showDeleteConfirm', false)"

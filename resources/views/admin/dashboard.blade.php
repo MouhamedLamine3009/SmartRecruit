@@ -3,7 +3,7 @@
         <div class="flex items-center justify-between animate-fade-in">
             <div>
                 <h2 class="text-2xl font-bold gradient-text-admin">Tableau de bord Administrateur</h2>
-                <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Vue d'ensemble et metriques globales du systeme</p>
+                <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Vue d'ensemble et métriques globales du système</p>
             </div>
             <span class="px-3 py-1.5 bg-admin-100 text-admin-700 rounded-full text-xs font-semibold uppercase tracking-wider badge-glow-admin">
                 Administrateur
@@ -55,7 +55,7 @@
 
                     <div class="bg-white dark:bg-slate-950 rounded-2xl border border-slate-200 dark:border-slate-700/80 p-6 shadow-soft hover:shadow-2xl hover-lift animate-fade-in-up relative overflow-hidden transition-all duration-300">
                         <div class="absolute top-0 right-0 w-24 h-24 bg-amber-100/50 rounded-full -mr-8 -mt-8 blur-xl"></div>
-                        <p class="text-sm text-slate-500 dark:text-slate-400 uppercase font-semibold tracking-wider relative">Offres Publiees</p>
+                        <p class="text-sm text-slate-500 dark:text-slate-400 uppercase font-semibold tracking-wider relative">Offres publiées</p>
                         <p class="text-4xl font-bold text-amber-600 mt-2 relative">{{ $stats['total_offres'] ?? 0 }}</p>
                         <p class="text-sm text-amber-600 mt-1 relative flex items-center gap-1">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
@@ -76,7 +76,7 @@
                             </div>
                             <div>
                                 <h3 class="font-semibold text-slate-800 dark:text-slate-100 text-lg">Utilisateurs</h3>
-                                <p class="text-sm text-slate-500 dark:text-slate-400">Gerer les utilisateurs</p>
+                                <p class="text-sm text-slate-500 dark:text-slate-400">Gérer les utilisateurs</p>
                             </div>
                             <svg class="w-5 h-5 text-slate-400 dark:text-slate-500 ml-auto group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
                         </div>
@@ -92,8 +92,8 @@
                                 </svg>
                             </div>
                             <div>
-                                <h3 class="font-semibold text-slate-800 dark:text-slate-100 text-lg">Parametres</h3>
-                                <p class="text-sm text-slate-500 dark:text-slate-400">Configuration du systeme</p>
+                                <h3 class="font-semibold text-slate-800 dark:text-slate-100 text-lg">Paramètres</h3>
+                                <p class="text-sm text-slate-500 dark:text-slate-400">Configuration du système</p>
                             </div>
                             <svg class="w-5 h-5 text-slate-400 dark:text-slate-500 ml-auto group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
                         </div>
@@ -118,8 +118,8 @@
 
                 {{-- CONTENU ADMINISTRATEUR --}}
                 <div class="bg-white dark:bg-slate-950 rounded-2xl border border-slate-200 dark:border-slate-700/80 shadow-soft p-6 animate-fade-in-up">
-                    <h3 class="text-lg font-semibold text-slate-800 dark:text-slate-100 mb-4">Vue d'ensemble du systeme</h3>
-                    <p class="text-slate-600 dark:text-slate-300">Bienvenue dans le panneau d'administration de SmartRecruit. Vous pouvez gerer les utilisateurs, les parametres du systeme et consulter les logs d'activite.</p>
+                    <h3 class="text-lg font-semibold text-slate-800 dark:text-slate-100 mb-4">Vue d'ensemble du système</h3>
+                    <p class="text-slate-600 dark:text-slate-300">Bienvenue dans le panneau d'administration de SmartRecruit. Vous pouvez gérer les utilisateurs, les paramètres du système et consulter les logs d'activité.</p>
                 </div>
             </div>
         </div>

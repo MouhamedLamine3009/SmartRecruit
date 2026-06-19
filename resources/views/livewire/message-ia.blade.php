@@ -8,9 +8,9 @@
                 {{ $message->typeLabel }}
             </span>
             <span class="ml-2 text-xs text-gray-500 dark:text-slate-400">
-                {{ $message->statut_envoi === 'genere'  ? 'Genere par l\'IA' : '' }}
-                {{ $message->statut_envoi === 'valide'  ? 'Valide' : '' }}
-                {{ $message->statut_envoi === 'envoye'  ? 'Envoye le ' . $message->date_envoi?->format('d/m/Y H:i') : '' }}
+                {{ $message->statut_envoi === 'genere'  ? 'Généré par l\'IA' : '' }}
+                {{ $message->statut_envoi === 'valide'  ? 'Validé' : '' }}
+                {{ $message->statut_envoi === 'envoye'  ? 'Envoyé le ' . $message->date_envoi?->format('d/m/Y H:i') : '' }}
             </span>
         </div>
         <div class="flex gap-2">
@@ -68,7 +68,7 @@
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
                 </svg>
-                Email envoye au candidat
+                Email envoyé au candidat
             </div>
         @endif
     @endif

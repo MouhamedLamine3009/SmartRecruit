@@ -24,9 +24,9 @@
                 <select wire:model.live="filtreStatut"
                         class="w-full border border-slate-200 dark:border-slate-700 rounded-xl text-sm text-slate-900 dark:text-slate-100 bg-white dark:bg-slate-900 focus:ring-2 focus:ring-blue-500 shadow-sm">
                     <option value="" class="bg-white text-slate-900 dark:bg-slate-950 dark:text-slate-100">Tous les statuts</option>
-                    <option value="recu" class="bg-white text-slate-900 dark:bg-slate-950 dark:text-slate-100">Recu</option>
+                    <option value="recu" class="bg-white text-slate-900 dark:bg-slate-950 dark:text-slate-100">Reçu</option>
                     <option value="en_examen" class="bg-white text-slate-900 dark:bg-slate-950 dark:text-slate-100">En cours d'examen</option>
-                    <option value="preselectionne" class="bg-white text-slate-900 dark:bg-slate-950 dark:text-slate-100">Preselectionné</option>
+                    <option value="preselectionne" class="bg-white text-slate-900 dark:bg-slate-950 dark:text-slate-100">Présélectionné</option>
                     <option value="convoque" class="bg-white text-slate-900 dark:bg-slate-950 dark:text-slate-100">Convoqué</option>
                     <option value="accepte" class="bg-white text-slate-900 dark:bg-slate-950 dark:text-slate-100">Accepté</option>
                     <option value="refuse" class="bg-white text-slate-900 dark:bg-slate-950 dark:text-slate-100">Refusé</option>
@@ -116,7 +116,7 @@
                 @empty
                 <tr>
                     <td colspan="6" class="px-6 py-12 text-center text-gray-500 dark:text-slate-400">
-                        Aucune candidature trouvee.
+                        Aucune candidature trouvée.
                     </td>
                 </tr>
                 @endforelse

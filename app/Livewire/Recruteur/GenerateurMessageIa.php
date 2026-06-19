@@ -5,6 +5,7 @@ namespace App\Livewire\Recruteur;
 use App\Models\Message;
 use App\Models\Candidature;
 use App\Services\GroqService;
+use Illuminate\Support\Facades\Auth;
 use Livewire\Component;
 
 class GenerateurMessageIa extends Component
@@ -76,7 +77,7 @@ class GenerateurMessageIa extends Component
             $this->messageGenere->update([
                 'contenu' => $this->contenuEdite,
                 'statut_envoi' => 'valide',
-                'valide_par' => auth()->id(),
+                'valide_par' => Auth::id(),
             ]);
 
 
@@ -98,7 +99,7 @@ class GenerateurMessageIa extends Component
         $this->messageGenere->update([
             'statut_envoi' => 'envoye',
             'date_envoi' => now(),
-            'valide_par' => auth()->id(),
+            'valide_par' => Auth::id(),
         ]);
 
         $this->envoye = true;

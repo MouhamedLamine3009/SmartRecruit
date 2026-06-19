@@ -28,7 +28,9 @@ class PipelineRecrutement extends Component
 
     public function render()
     {
-        $query = Candidature::with(['candidat', 'offre', 'messages'])->latest();
+        $query = Candidature::with(['candidat', 'offre', 'messages'])
+            ->where('statut', '!=', 'annule')
+            ->latest();
 
         if ($this->recherche) {
             $query->whereHas('candidat', function ($q) {

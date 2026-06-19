@@ -22,7 +22,7 @@
                     <option value="" class="dark:bg-slate-800 dark:text-slate-100">Tous les statuts</option>
                     <option value="recu" class="dark:bg-slate-800 dark:text-slate-100">Reçu</option>
                     <option value="en_examen" class="dark:bg-slate-800 dark:text-slate-100">En cours d'examen</option>
-                    <option value="preselectionne" class="dark:bg-slate-800 dark:text-slate-100">Préselectionné</option>
+                    <option value="preselectionne" class="dark:bg-slate-800 dark:text-slate-100">Présélectionné</option>
                     <option value="convoque" class="dark:bg-slate-800 dark:text-slate-100">Convoqué</option>
                     <option value="refuse" class="dark:bg-slate-800 dark:text-slate-100">Refusé</option>
                     <option value="archive" class="dark:bg-slate-800 dark:text-slate-100">Archive</option>
@@ -57,7 +57,7 @@
                 <label class="block text-sm font-medium text-slate-700 dark:text-slate-200 mb-1.5">Trier par date</label>
                 <select wire:model.live="triDate"
                         class="w-full py-2.5 px-3 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-recruteur-500 focus:border-recruteur-500 bg-slate-50/50 dark:bg-slate-800/70 dark:border-slate-700 dark:text-slate-100">
-                    <option value="" class="dark:bg-slate-800 dark:text-slate-100">Plus recent</option>
+                    <option value="" class="dark:bg-slate-800 dark:text-slate-100">Plus récent</option>
                     <option value="asc" class="dark:bg-slate-800 dark:text-slate-100">Plus ancien</option>
                 </select>
             </div>
@@ -157,7 +157,7 @@
                         <div class="w-16 h-16 bg-slate-100 rounded-full flex items-center justify-center mx-auto mb-4">
                             <svg class="w-8 h-8 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
                         </div>
-                        <p class="text-lg font-medium text-slate-700 dark:text-slate-100 mb-1">Aucune candidature trouvee</p>
+                        <p class="text-lg font-medium text-slate-700 dark:text-slate-100 mb-1">Aucune candidature trouvée</p>
                         <p class="text-sm text-slate-500 dark:text-slate-400">Essayez de modifier vos filtres</p>
                     </td>
                 </tr>

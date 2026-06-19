@@ -12,6 +12,7 @@ class MesCandidatures extends Component
     {
         $candidatures = Candidature::where('user_id', Auth::id())
                                    ->with(['offre.recruteur.entreprise', 'offre', 'messages'])
+                                   ->where('statut', '!=', 'annule')
                                    ->latest()
                                    ->get();
 

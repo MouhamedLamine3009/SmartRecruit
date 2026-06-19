@@ -1,7 +1,7 @@
 <x-app-layout>
     <x-slot name="header">
         <div class="animate-fade-in">
-            <h2 class="text-2xl font-bold text-slate-800 dark:text-slate-100">Parametres de l'entreprise</h2>
+            <h2 class="text-2xl font-bold text-slate-800 dark:text-slate-100">Paramètres de l'entreprise</h2>
             <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Gerez les informations publiques de votre entreprise</p>
         </div>
     </x-slot>

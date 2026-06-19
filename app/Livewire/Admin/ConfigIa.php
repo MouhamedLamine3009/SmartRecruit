@@ -3,6 +3,7 @@
 namespace App\Livewire\Admin;
 
 use App\Models\ActivityLog;
+use Illuminate\Support\Facades\Auth;
 use Livewire\Component;
 
 class ConfigIa extends Component
@@ -37,7 +38,7 @@ class ConfigIa extends Component
         file_put_contents($envPath, $envContent);
 
         ActivityLog::create([
-            'user_id' => auth()->id(),
+            'user_id' => Auth::id(),
             'action' => 'config_update',
             'description' => 'Configuration IA mise à jour via dashboard',
             'ip_address' => request()->ip(),

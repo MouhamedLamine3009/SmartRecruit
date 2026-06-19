@@ -2,8 +2,8 @@
     <x-slot name="header">
         <div class="flex items-center justify-between animate-fade-in">
             <div>
-                <h2 class="text-2xl font-bold gradient-text-admin">Parametres Systeme</h2>
-                <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Configuration API IA et parametres globaux</p>
+                <h2 class="text-2xl font-bold gradient-text-admin">Paramètres système</h2>
+                <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Configuration API IA et paramètres globaux</p>
             </div>
             <span class="px-3 py-1.5 bg-amber-100 text-amber-700 rounded-full text-xs font-semibold uppercase tracking-wider">
                 Configuration
@@ -27,20 +27,20 @@
                     </div>
                     <div>
                         <h3 class="text-lg font-semibold text-slate-800 dark:text-slate-100">Configuration API Groq (IA)</h3>
-                        <p class="text-sm text-slate-500 dark:text-slate-400">Parametres du service d'intelligence artificielle</p>
+                        <p class="text-sm text-slate-500 dark:text-slate-400">Paramètres du service d'intelligence artificielle</p>
                     </div>
                 </div>
                 <form action="{{ route('admin.parametres.api') }}" method="POST" class="space-y-5">
                     @csrf
                     <div>
-                        <label class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-2">Cle API Groq</label>
+                        <label class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-2">Clé API Groq</label>
                         <input type="text" name="groq_api_key" value="{{ $groqApiKey }}"
                                class="w-full px-4 py-2.5 border border-slate-200 dark:border-slate-700 rounded-xl text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-500 dark:placeholder:text-slate-400 focus:ring-2 focus:ring-admin-500 focus:border-admin-500 transition-shadow bg-slate-50/50 dark:bg-slate-800/70 font-mono"
                                placeholder="gsk_xxxxxxxxxxxxxxxxxxxxxxxx">
-                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5">Votre cle d'API pour le service Groq (LLM)</p>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5">Votre clé d'API pour le service Groq (LLM)</p>
                     </div>
                     <div>
-                        <label class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-2">Modele</label>
+                        <label class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-2">Modèle</label>
                         <input type="text" name="groq_model" value="{{ $groqModel }}"
                                class="w-full px-4 py-2.5 border border-slate-200 dark:border-slate-700 rounded-xl text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-500 dark:placeholder:text-slate-400 focus:ring-2 focus:ring-admin-500 focus:border-admin-500 transition-shadow bg-slate-50/50 dark:bg-slate-800/70 font-mono"
                                placeholder="llama-3.3-70b-versatile">
@@ -61,8 +61,8 @@
                         <svg class="w-5 h-5 text-slate-600 dark:text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
                     </div>
                     <div>
-                        <h3 class="text-lg font-semibold text-slate-800 dark:text-slate-100">Informations Systeme</h3>
-                        <p class="text-sm text-slate-500 dark:text-slate-400">Details techniques de l'application</p>
+                        <h3 class="text-lg font-semibold text-slate-800 dark:text-slate-100">Informations système</h3>
+                        <p class="text-sm text-slate-500 dark:text-slate-400">Détails techniques de l'application</p>
                     </div>
                 </div>
                 <div class="space-y-3">

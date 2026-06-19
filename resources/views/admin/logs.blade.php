@@ -2,7 +2,7 @@
     <x-slot name="header">
         <div class="flex items-center justify-between animate-fade-in">
             <div>
-                <h2 class="text-2xl font-bold gradient-text-admin">Logs de Securite</h2>
+                <h2 class="text-2xl font-bold gradient-text-admin">Logs de sécurité</h2>
                 <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Journal des actions administratives et changements</p>
             </div>
             <span class="px-3 py-1.5 bg-rose-100 text-rose-700 rounded-full text-xs font-semibold uppercase tracking-wider">
@@ -52,7 +52,7 @@
                                     <div class="w-7 h-7 rounded-full bg-gradient-to-br from-admin-400 to-purple-500 flex items-center justify-center text-white text-xs font-bold">
                                         {{ substr($log->user?->name ?? 'S', 0, 1) }}
                                     </div>
-                                    <span class="text-slate-900 dark:text-slate-100">{{ $log->user?->name ?? 'Systeme' }}</span>
+                                    <span class="text-slate-900 dark:text-slate-100">{{ $log->user?->name ?? 'Système' }}</span>
                                 </div>
                             </td>
                             <td class="px-6 py-4">

@@ -3,7 +3,7 @@
         <div class="flex items-center justify-between animate-fade-in">
             <div>
                 <h2 class="text-2xl font-bold gradient-text-candidat">Bonjour, {{ auth()->user()->name }} !</h2>
-                <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Voici un apercu de votre activite de candidature</p>
+                <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Voici un aperçu de votre activité de candidature</p>
             </div>
             <span class="px-3 py-1.5 bg-candidat-100 text-candidat-700 rounded-full text-xs font-semibold uppercase tracking-wider badge-glow-candidat">
                 Candidat
@@ -26,7 +26,7 @@
                     <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 p-6 shadow-soft hover:shadow-2xl hover-lift animate-fade-in-up transition-all duration-300">
                         <div class="flex items-center justify-between">
                             <div>
-                                <p class="text-sm font-medium text-slate-500 dark:text-slate-400">Candidatures envoyees</p>
+                                <p class="text-sm font-medium text-slate-500 dark:text-slate-400">Candidatures envoyées</p>
                                 <p class="text-3xl font-bold text-slate-900 dark:text-slate-100 mt-1">{{ auth()->user()->candidatures()->count() }}</p>
                             </div>
                             <div class="w-12 h-12 bg-candidat-50 dark:bg-candidat-900/20 rounded-xl flex items-center justify-center">
@@ -50,7 +50,7 @@
                     <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 p-6 shadow-soft hover:shadow-2xl hover-lift animate-fade-in-up transition-all duration-300">
                         <div class="flex items-center justify-between">
                             <div>
-                                <p class="text-sm font-medium text-slate-500 dark:text-slate-400">Entretiens prevus</p>
+                                <p class="text-sm font-medium text-slate-500 dark:text-slate-400">Entretiens prévus</p>
                                 <p class="text-3xl font-bold text-emerald-600 dark:text-emerald-300 mt-1">{{ auth()->user()->candidatures()->where('statut', 'convoque')->count() }}</p>
                             </div>
                             <div class="w-12 h-12 bg-emerald-50 dark:bg-emerald-900/20 rounded-xl flex items-center justify-center">

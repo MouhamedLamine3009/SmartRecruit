@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Message;
 use App\Notifications\CandidatureNotification;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class MessageController extends Controller
 {
@@ -24,7 +25,7 @@ class MessageController extends Controller
     {
         $message->update([
             'statut_envoi' => 'valide',
-            'valide_par'   => auth()->id(),
+            'valide_par'   => Auth::id(),
         ]);
 
         return back()->with('success', 'Message valide ! Vous pouvez maintenant l\'envoyer.');
@@ -44,10 +45,10 @@ class MessageController extends Controller
         $message->update([
             'statut_envoi' => 'envoye',
             'date_envoi'   => now(),
-            'valide_par'   => auth()->id(),
+            'valide_par'   => Auth::id(),
         ]);
 
-        return back()->with('success', 'Email envoye avec succes au candidat !');
+        return back()->with('success', 'Email envoyé avec succes au candidat !');
     }
 
     /**
@@ -62,7 +63,7 @@ class MessageController extends Controller
         $message->update([
             'contenu'      => $validated['contenu'],
             'statut_envoi' => 'valide',
-            'valide_par'   => auth()->id(),
+            'valide_par'   => Auth::id(),
         ]);
 
         return back()->with('success', 'Message mis a jour et valide !');

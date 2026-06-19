@@ -36,7 +36,7 @@
                             </div>
                             <div>
                                 <h3 class="font-semibold text-slate-900 dark:text-white text-lg">Mes offres</h3>
-                                <p class="text-sm text-slate-500 dark:text-slate-400">Gerer les offres d'emploi</p>
+                                <p class="text-sm text-slate-500 dark:text-slate-400">Gérer les offres d'emploi</p>
                             </div>
                             <svg class="w-5 h-5 text-slate-400 ml-auto group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
                         </div>

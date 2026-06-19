@@ -9,6 +9,7 @@ class Candidature extends Model
 {
     use HasFactory;
 
+// ======= ATTRIBUTS =======
     protected $fillable = [
         'user_id',
         'offre_id',

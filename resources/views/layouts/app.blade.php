@@ -56,7 +56,7 @@
                         <div class="flex items-center gap-6 text-sm text-slate-400 dark:text-slate-500">
                             <span class="flex items-center gap-1.5">
                                 <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                                Systeme operationnel
+                                Système opérationnel
                             </span>
                         </div>
                     </div>

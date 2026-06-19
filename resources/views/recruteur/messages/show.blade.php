@@ -20,7 +20,7 @@
                             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
                         </div>
                         <div>
-                            <h3 class="text-lg font-semibold text-slate-800 dark:text-slate-100">Message genere par l'IA</h3>
+                            <h3 class="text-lg font-semibold text-slate-800 dark:text-slate-100">Message généré par l'IA</h3>
                             <p class="text-sm text-slate-500 dark:text-slate-400">Pour {{ $message->candidature->candidat->name }} - {{ $message->candidature->offre->titre }}</p>
                         </div>
                     </div>

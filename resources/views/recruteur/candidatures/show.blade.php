@@ -7,7 +7,7 @@
                     Retour aux candidatures
                 </a>
             </div>
-            <h2 class="text-2xl font-bold text-slate-900 dark:text-white">Detail de la candidature</h2>
+            <h2 class="text-2xl font-bold text-slate-900 dark:text-white">Détail de la candidature</h2>
         </div>
     </x-slot>
 
@@ -29,7 +29,7 @@
 
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
                 <!-- Informations candidat -->
-                <div class="bg-white dark:bg-slate-950 rounded-2xl border border-slate-200/80 dark:border-slate-700/70 shadow-soft p-6 animate-fade-in-up">
+                <div class="bg-white dark:bg-slate-950 rounded-2xl border border-slate-200/80 dark:border-slate-700/70 shadow-soft p-6">
                     <div class="flex items-center gap-3 mb-5">
                         <div class="w-12 h-12 rounded-full bg-gradient-to-br from-recruteur-400 to-emerald-500 flex items-center justify-center text-white font-bold text-lg">
                             {{ substr($candidature->candidat->name, 0, 2) }}
@@ -54,83 +54,33 @@
                         </div>
                         @if ($candidature->pretention_salariale)
                         <div class="p-3 bg-emerald-50 dark:bg-emerald-950 rounded-xl border border-emerald-100 dark:border-emerald-700">
-                            <span class="text-emerald-600 dark:text-emerald-300 text-xs font-medium uppercase tracking-wider">Pretention salariale</span>
+                            <span class="text-emerald-600 dark:text-emerald-300 text-xs font-medium uppercase tracking-wider">Prétention salariale</span>
 <p class="font-bold text-emerald-800 dark:text-emerald-200 mt-0.5">{{ number_format($candidature->pretention_salariale, 2, ',', ' ') }} XOF</p>
                         </div>
                         @endif
                     </div>
 
                     <div class="mt-6 space-y-3">
-                        <button type="button"
-                                onclick="openPreview('cv')"
-                                class="flex items-center justify-center gap-2 w-full bg-candidat-600 hover:bg-candidat-700 text-white py-2.5 rounded-xl transition-all shadow-lg shadow-candidat-500/20 font-medium">
+                        <a href="{{ route('recruteur.candidatures.cv.preview', $candidature) }}"
+                           target="_blank" rel="noopener noreferrer"
+                           class="flex items-center justify-center gap-2 w-full bg-candidat-600 hover:bg-candidat-700 text-white py-2.5 rounded-xl transition-all shadow-lg shadow-candidat-500/20 font-medium">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
                             Aperçu CV
-                        </button>
+                        </a>
 
                         @if ($candidature->lettre_motivation_path)
-                        <button type="button"
-                                onclick="openPreview('lettre')"
-                                class="flex items-center justify-center gap-2 w-full bg-slate-700 hover:bg-slate-800 text-white py-2.5 rounded-xl transition-all font-medium">
+                        <a href="{{ route('recruteur.candidatures.lettre.preview', $candidature) }}"
+                           target="_blank" rel="noopener noreferrer"
+                           class="flex items-center justify-center gap-2 w-full bg-slate-700 hover:bg-slate-800 text-white py-2.5 rounded-xl transition-all font-medium">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
                             Aperçu lettre
-                        </button>
+                        </a>
                         @endif
                     </div>
 
-                    <!-- Modal preview (iframe) -->
-                    <div id="previewModal" class="fixed inset-0 z-50 hidden">
-                        <div class="absolute inset-0 bg-slate-900/60 backdrop-blur-sm" onclick="closePreview()"></div>
-                        <div class="relative bg-white dark:bg-slate-950 rounded-2xl shadow-2xl w-[95vw] max-w-4xl mx-auto mt-10 overflow-hidden">
-                            <div class="flex items-center justify-between px-5 py-3 border-b border-slate-200/80 dark:border-slate-800">
-                                <div class="flex items-center gap-2">
-                                    <div class="w-9 h-9 rounded-xl bg-candidat-50 dark:bg-candidat-900/30 flex items-center justify-center">
-                                        <svg id="previewIcon" class="w-5 h-5 text-candidat-700 dark:text-candidat-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
-                                    </div>
-                                    <h4 id="previewTitle" class="font-semibold text-slate-900 dark:text-white">Aperçu</h4>
-                                </div>
-                                <button type="button" class="text-slate-500 hover:text-slate-800 dark:hover:text-slate-200" onclick="closePreview()">
-                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-                                </button>
-                            </div>
 
-                            <div class="h-[70vh]">
-                                <iframe id="previewFrame" class="w-full h-full" src="" frameborder="0"></iframe>
-                            </div>
-                        </div>
-                    </div>
+                    {{-- Modal preview (iframe) supprimé: les liens ouvrent désormais le document dans un nouvel onglet plein écran. --}}
 
-                    <script>
-                        const CV_PREVIEW_URL = @json(route('recruteur.candidatures.cv.preview', $candidature));
-                        const LETTRE_PREVIEW_URL = @json(route('recruteur.candidatures.lettre.preview', $candidature));
-
-                        function openPreview(kind) {
-                            const modal = document.getElementById('previewModal');
-                            const frame = document.getElementById('previewFrame');
-                            const title = document.getElementById('previewTitle');
-                            const icon = document.getElementById('previewIcon');
-
-                            if (kind === 'cv') {
-                                title.textContent = 'Aperçu - CV';
-                                icon.classList.remove('text-slate-500');
-                                frame.src = CV_PREVIEW_URL;
-                            } else {
-                                title.textContent = 'Aperçu - Lettre';
-                                frame.src = LETTRE_PREVIEW_URL;
-                            }
-
-                            modal.classList.remove('hidden');
-                            modal.classList.add('block');
-                        }
-
-                        function closePreview() {
-                            const modal = document.getElementById('previewModal');
-                            const frame = document.getElementById('previewFrame');
-                            frame.src = '';
-                            modal.classList.add('hidden');
-                            modal.classList.remove('block');
-                        }
-                    </script>
 
                 </div>
 
@@ -146,7 +96,7 @@
                         </div>
                     </div>
                     <p class="font-medium text-slate-900 dark:text-slate-100 mb-1">{{ $candidature->offre->titre }}</p>
-                    <p class="text-slate-500 dark:text-slate-400 text-sm mb-6">{{ $candidature->offre->type_contrat }} - {{ $candidature->offre->localisation ?? 'Non precise' }}</p>
+                    <p class="text-slate-500 dark:text-slate-400 text-sm mb-6">{{ $candidature->offre->type_contrat }} - {{ $candidature->offre->localisation ?? 'Non précisé' }}</p>
 
                     <div class="mb-6">
                         <span class="text-slate-500 dark:text-slate-400 text-xs font-medium uppercase tracking-wider">Statut actuel</span>
@@ -186,17 +136,17 @@
 <select name="statut" id="statut" onchange="document.getElementById('statutForm').submit()"
                                     class="w-full py-2.5 px-3 border border-slate-200 dark:border-slate-700 rounded-xl text-sm text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-recruteur-500 focus:border-recruteur-500 bg-white dark:bg-slate-900">
                                 <option value="recu" {{ $candidature->statut == 'recu' ? 'selected' : '' }}
-                                    class="bg-white text-slate-900 dark:bg-slate-950 dark:text-slate-100">Recu</option>
+                                    class="bg-white text-slate-900 dark:bg-slate-950 dark:text-slate-100">Reçu</option>
                                 <option value="en_examen" {{ $candidature->statut == 'en_examen' ? 'selected' : '' }}
                                     class="bg-white text-slate-900 dark:bg-slate-950 dark:text-slate-100">En cours d'examen</option>
                                 <option value="preselectionne" {{ $candidature->statut == 'preselectionne' ? 'selected' : '' }}
-                                    class="bg-white text-slate-900 dark:bg-slate-950 dark:text-slate-100">Preselectionne</option>
+                                    class="bg-white text-slate-900 dark:bg-slate-950 dark:text-slate-100">Présélectionné</option>
                                 <option value="convoque" {{ $candidature->statut == 'convoque' ? 'selected' : '' }}
-                                    class="bg-white text-slate-900 dark:bg-slate-950 dark:text-slate-100">Convoque</option>
+                                    class="bg-white text-slate-900 dark:bg-slate-950 dark:text-slate-100">Convoqué</option>
                                 <option value="accepte" {{ $candidature->statut == 'accepte' ? 'selected' : '' }}
-                                    class="bg-white text-slate-900 dark:bg-slate-950 dark:text-slate-100">Accepte</option>
+                                    class="bg-white text-slate-900 dark:bg-slate-950 dark:text-slate-100">Accepté</option>
                                 <option value="refuse" {{ $candidature->statut == 'refuse' ? 'selected' : '' }}
-                                    class="bg-white text-slate-900 dark:bg-slate-950 dark:text-slate-100">Refuse</option>
+                                    class="bg-white text-slate-900 dark:bg-slate-950 dark:text-slate-100">Refusé</option>
                                 <option value="archive" {{ $candidature->statut == 'archive' ? 'selected' : '' }}
                                     class="bg-white text-slate-900 dark:bg-slate-950 dark:text-slate-100">Archive</option>
                             </select>
@@ -239,7 +189,7 @@
             <div class="mt-8 animate-fade-in-up">
                 <h3 class="text-lg font-semibold text-slate-900 dark:text-white mb-5 flex items-center gap-2">
                     <svg class="w-5 h-5 text-purple-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-                    Messages generes par l'IA
+                    Messages générés par l'IA
                 </h3>
                 @forelse ($candidature->messages as $message)
                     <livewire:message-ia :message="$message" :key="$message->id" />
@@ -248,8 +198,8 @@
                         <div class="w-16 h-16 bg-purple-50 dark:bg-purple-900 rounded-full flex items-center justify-center mx-auto mb-4">
                             <svg class="w-8 h-8 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
                         </div>
-                        <p class="text-lg font-medium text-slate-700 dark:text-slate-100 mb-1">Aucun message genere</p>
-                        <p class="text-sm text-slate-500 dark:text-slate-400">Changez le statut en "Convoque" ou "Refuse" pour generer un message automatique.</p>
+                        <p class="text-lg font-medium text-slate-700 dark:text-slate-100 mb-1">Aucun message généré</p>
+                        <p class="text-sm text-slate-500 dark:text-slate-400">Changez le statut en "Convoqué" ou "Refusé" pour générer un message automatique.</p>
                     </div>
                 @endforelse
             </div>
