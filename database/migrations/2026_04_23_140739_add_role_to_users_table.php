@@ -11,11 +11,14 @@ return new class extends Migration
      */
     public function up(): void
     {
-        if (!Schema::hasColumn('users', 'role')) {
-            Schema::table('users', function (Blueprint $table) {
-                $table->string('role')->default('candidat');
-            });
+        // Safe guard : ne rien faire si la colonne existe déjà.
+        if (Schema::hasColumn('users', 'role')) {
+            return;
         }
+
+        Schema::table('users', function (Blueprint $table) {
+            $table->string('role')->default('candidat');
+        });
     }
 
     /**
