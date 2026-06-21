@@ -1,71 +1,71 @@
-@php
-    $baseLink = 'sidebar-link group flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors';
-    $inactiveLink = 'text-slate-600 hover:bg-slate-100 hover:text-slate-950 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white';
-    $defaultActive = 'bg-slate-100 text-slate-950 dark:bg-slate-800 dark:text-white';
-    $candidatActive = 'bg-candidat-50 text-candidat-700 dark:bg-candidat-900/30 dark:text-candidat-100';
-    $recruteurActive = 'bg-recruteur-50 text-recruteur-700 dark:bg-recruteur-900/30 dark:text-recruteur-100';
-    $adminActive = 'bg-admin-50 text-admin-700 dark:bg-admin-900/30 dark:text-admin-100';
-    $route = optional(request()->route());
-@endphp
-
-<nav
-    x-data="{ open: false, adminOpen: {{ $route->named('admin.*') ? 'true' : 'false' }} }"
-    x-effect="document.body.classList.toggle('overflow-hidden', open)"
-    @keydown.escape.window="open = false"
-    class="relative z-50"
->
-    <!-- Mobile top bar -->
-    <div class="lg:hidden sticky top-0 z-40 border-b border-slate-200/70 bg-white/90 px-4 py-3 backdrop-blur-xl dark:border-slate-700/70 dark:bg-slate-900/90">
-        <div class="flex items-center justify-between">
-            <a href="{{ route('accueil') }}" class="flex items-center gap-2">
-                <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-indigo-600 text-white shadow-lg shadow-indigo-500/20">
-                    <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
-                    </svg>
-                </span>
-                <span class="text-lg font-bold tracking-tight text-slate-900 dark:text-white">Smart<span class="text-indigo-600">Recruit</span></span>
-            </a>
-
-            <button type="button" @click="open = true" class="inline-flex h-10 w-10 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-800 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white" aria-label="Ouvrir le menu" :aria-expanded="open.toString()" aria-controls="smartrecruit-sidebar">
-                <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
-                </svg>
-            </button>
-        </div>
-    </div>
+<nav x-data="{ open: false }" class="relative">
 
     <!-- Mobile overlay -->
-    <div x-show="open" x-cloak x-transition.opacity class="fixed inset-0 z-40 bg-slate-950/50 lg:hidden" @click="open = false"></div>
+    <div x-show="open" x-transition.opacity class="fixed inset-0 bg-slate-900/40 z-40" @click="open = false"></div>
 
-    <!-- Sidebar -->
-    <aside
-        id="smartrecruit-sidebar"
-        class="sr-sidebar fixed inset-y-0 left-0 z-50 flex w-72 flex-col border-r border-slate-200/70 bg-white/95 shadow-soft backdrop-blur-xl transition-all duration-300 ease-out dark:border-slate-700/70 dark:bg-slate-900/95 lg:translate-x-0 lg:overflow-hidden lg:hover:shadow-2xl"
-        :class="open ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'"
-    >
-        <div class="flex h-16 items-center justify-between border-b border-slate-200/70 px-4 dark:border-slate-700/70">
-            <a href="{{ route('accueil') }}" class="sidebar-brand flex items-center gap-2 overflow-hidden">
-                <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-indigo-600 text-white shadow-lg shadow-indigo-500/20">
-                    <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
-                    </svg>
-                </span>
-                <span class="sidebar-label text-lg font-bold tracking-tight text-slate-900 dark:text-white">Smart<span class="text-indigo-600">Recruit</span></span>
-            </a>
+    <!-- Desktop sidebar -->
+    <aside class="hidden md:flex fixed inset-y-0 left-0 w-[260px] z-30 border-r border-slate-200/60 dark:border-slate-700/60 bg-white/70 dark:bg-slate-800/70 backdrop-blur-xl">
+        <div class="flex flex-col w-full">
+            <!-- Logo -->
+            <div class="px-4 pt-6 pb-4">
+                <a href="{{ route('accueil') }}" class="flex items-center gap-2 group">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center shadow-lg shadow-indigo-500/20 group-hover:shadow-indigo-500/40 transition-shadow">
+                        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                        </svg>
+                    </div>
+                    <span class="font-bold text-lg text-slate-800 dark:text-white tracking-tight">Smart<span class="text-indigo-600">Recruit</span></span>
+                </a>
+            </div>
 
-            <button type="button" @click="open = false" class="inline-flex h-9 w-9 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-800 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white lg:hidden" aria-label="Fermer le menu">
-                <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
-                </svg>
-            </button>
-        </div>
+            <!-- Links -->
+            <nav class="flex-1 px-2 pb-6 overflow-y-auto space-y-1">
+                <x-nav-link href="{{ route('accueil') }}" :active="optional(request()->route())->named('accueil')"
+                    class="w-full justify-start px-3 py-2 rounded-lg text-sm font-medium transition-all">
+                    <span class="flex items-center gap-1.5">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+                        {{ __('Accueil') }}
+                    </span>
+                </x-nav-link>
 
-        <div class="flex-1 overflow-y-auto px-3 py-5">
-            <div class="sidebar-tool-row mb-5 flex items-center justify-between rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 dark:border-slate-700 dark:bg-slate-800/60">
-                <span class="sidebar-label text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Navigation</span>
-                <button type="button" x-data="{ dark: false }" @click="dark = !dark; document.documentElement.classList.toggle('dark', dark); localStorage.setItem('theme', dark ? 'dark' : 'light')" x-init="dark = document.documentElement.classList.contains('dark'); $watch('dark', value => { document.documentElement.classList.toggle('dark', value); localStorage.setItem('theme', value ? 'dark' : 'light') })" class="inline-flex h-9 w-9 items-center justify-center rounded-lg text-slate-500 hover:bg-white hover:text-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 dark:hover:text-white" aria-label="Basculer le mode sombre">
-                    <svg x-show="!dark" class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+                @guest
+                    <x-nav-link href="{{ route('offres.index') }}" :active="optional(request()->route())->named('offres.index')"
+                        class="w-full justify-start px-3 py-2 rounded-lg text-sm font-medium transition-all">
+                        <span class="flex items-center gap-1.5">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                            {{ __('Offres') }}
+                        </span>
+                    </x-nav-link>
+
+                    <x-nav-link href="{{ route('entreprises.index') }}" :active="optional(request()->route())->named('entreprises.*')"
+                        class="w-full justify-start px-3 py-2 rounded-lg text-sm font-medium transition-all">
+                        <span class="flex items-center gap-1.5">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5M9 11h.01M15 11h.01"/></svg>
+                            {{ __('Entreprises') }}
+                        </span>
+                    </x-nav-link>
+                @endguest
+
+                @auth
+                    @if(auth()->user()->isCandidat())
+                        <x-nav-link href="{{ route('candidat.dashboard') }}" :active="optional(request()->route())->named('candidat.dashboard')" class="w-full justify-start px-3 py-2 rounded-lg text-sm font-medium transition-all">
+                            <span class="flex items-center gap-1.5">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+                                {{ __('Tableau de bord') }}
+                            </span>
+                        </x-nav-link>
+
+                        <x-nav-link href="{{ route('candidat.candidatures') }}" :active="optional(request()->route())->named('candidat.candidatures')" class="w-full justify-start px-3 py-2 rounded-lg text-sm font-medium transition-all">
+                            <span class="flex items-center gap-1.5">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                                {{ __('Mes candidatures') }}
+                            </span>
+                        </x-nav-link>
+
+                        <x-nav-link href="{{ route('candidat.profil') }}" :active="optional(request()->route())->named('candidat.profil')" class="w-full justify-start px-3 py-2 rounded-lg text-sm font-medium transition-all">
+                            <span class="flex items-center gap-1.5">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+                                {{ __('Mon profil') }}
                     </svg>
                     <svg x-show="dark" x-cloak class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
