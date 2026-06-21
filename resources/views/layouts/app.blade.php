@@ -28,12 +28,12 @@
 
         <x-banner />
 
-        <div class="min-h-screen flex flex-col lg:pl-[70px]">
+        <div class="min-h-screen flex flex-col md:pl-[70px]">
             @livewire('navigation-menu')
 
             <!-- Page Heading -->
             @if (isset($header))
-                <header class="bg-white/80 dark:bg-slate-800/80 backdrop-blur-md border-b border-slate-200/60 dark:border-slate-700/60 sticky top-16 z-30 lg:top-0">
+                <header class="bg-white/80 dark:bg-slate-800/80 backdrop-blur-md border-b border-slate-200/60 dark:border-slate-700/60 sticky top-16 z-20 md:top-0">
 
                     <div class="max-w-7xl mx-auto py-5 px-4 sm:px-6 lg:px-8 animate-fade-in">
                         {{ $header }}
@@ -69,4 +69,3 @@
         @livewireScripts
     </body>
 </html>
-

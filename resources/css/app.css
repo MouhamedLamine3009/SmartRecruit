@@ -8,14 +8,16 @@
     display: none;
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 768px) {
     .sr-sidebar {
         width: 70px;
+        transition: width 260ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 260ms ease;
     }
 
     .sr-sidebar:hover,
     .sr-sidebar:focus-within {
-        width: 15rem;
+        width: 16rem;
+        box-shadow: 0 24px 60px rgba(15, 23, 42, 0.14);
     }
 
     .sr-sidebar .sidebar-label,
@@ -57,8 +59,8 @@
     .sr-sidebar:not(:hover):not(:focus-within) .sidebar-link {
         justify-content: center;
         gap: 0;
-        padding-left: 0;
-        padding-right: 0;
+        padding-left: 0.75rem;
+        padding-right: 0.75rem;
     }
 
     .sr-sidebar:not(:hover):not(:focus-within) .sidebar-brand,
@@ -399,4 +401,3 @@ html {
 .mobile-menu {
     transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
 }
-
